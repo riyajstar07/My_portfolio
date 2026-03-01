@@ -107,47 +107,10 @@ const StudentPortalSVG = () => (
   </svg>
 );
 
-const HackHavenSVG = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full">
-    <defs>
-      <linearGradient id="hackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style={{ stopColor: "#839cb5" }} />
-        <stop offset="100%" style={{ stopColor: "#d9ecff" }} />
-      </linearGradient>
-      <filter id="glow">
-        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-        <feMerge>
-          <feMergeNode in="coloredBlur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
-    <rect width="400" height="300" fill="#0e0e10" rx="12" />
-    {/* Code brackets */}
-    <text x="50" y="100" fill="#2d2d38" fontSize="60" fontFamily="monospace" opacity="0.5">{"{"}</text>
-    <text x="320" y="220" fill="#2d2d38" fontSize="60" fontFamily="monospace" opacity="0.5">{"}"}</text>
-    {/* Central hackathon badge */}
-    <circle cx="200" cy="150" r="70" fill="url(#hackGrad)" filter="url(#glow)" />
-    <text x="200" y="140" textAnchor="middle" fill="#0e0e10" fontSize="16" fontWeight="bold">HACKHAVEN</text>
-    <text x="200" y="165" textAnchor="middle" fill="#0e0e10" fontSize="28" fontWeight="bold">2.0</text>
-    {/* Participant count */}
-    <text x="200" y="240" textAnchor="middle" fill="#839cb5" fontSize="14">200+ Participants</text>
-    {/* Timer */}
-    <rect x="140" y="255" width="120" height="30" fill="#1c1c21" rx="15" />
-    <text x="200" y="275" textAnchor="middle" fill="#d9ecff" fontSize="14" fontFamily="monospace">24:00:00</text>
-    {/* Decorative elements */}
-    <circle cx="80" cy="60" r="5" fill="#839cb5" />
-    <circle cx="320" cy="60" r="5" fill="#d9ecff" />
-    <circle cx="80" cy="240" r="5" fill="#d9ecff" />
-    <circle cx="320" cy="240" r="5" fill="#839cb5" />
-  </svg>
-);
-
 const AppShowcase = () => {
   const sectionRef = useRef(null);
   const project1Ref = useRef(null);
   const project2Ref = useRef(null);
-  const project3Ref = useRef(null);
 
   useGSAP(() => {
     gsap.fromTo(
@@ -156,7 +119,7 @@ const AppShowcase = () => {
       { opacity: 1, duration: 1.5 }
     );
 
-    const cards = [project1Ref.current, project2Ref.current, project3Ref.current];
+    const cards = [project1Ref.current, project2Ref.current];
 
     cards.forEach((card, index) => {
       gsap.fromTo(
@@ -259,39 +222,7 @@ const AppShowcase = () => {
               </div>
             </div>
 
-            {/* Project 3 */}
-            <div
-              ref={project3Ref}
-              className="card-border rounded-2xl overflow-hidden group cursor-pointer"
-            >
-              <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
-                <HackHavenSVG />
-              </div>
-              <div className="p-6 bg-black-50">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {["HTML", "CSS", "JavaScript", "Responsive"].map((tag) => (
-                    <span key={tag} className="px-2 py-1 bg-blue-100 text-white-50 rounded-full text-xs border border-blue-50/20">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">HackHaven 2.0 Website</h3>
-                <p className="text-white-50 text-sm mb-4">
-                  Official event website for the 24-hour offline hackathon with 200+ participants and real-time registration.
-                </p>
-                <a
-                  href="https://github.com/riyajstar07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white-50 hover:text-white transition-colors text-sm"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+
           </div>
         </div>
       </div>
