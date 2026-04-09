@@ -222,6 +222,78 @@ const AppShowcase = () => {
               </div>
             </div>
 
+            {/* Project 3 - TrustLance */}
+            <div className="card-border rounded-2xl overflow-hidden group cursor-pointer">
+              <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
+                <div className="text-center">
+                  <svg className="w-24 h-24 mx-auto mb-4" viewBox="0 0 200 200" fill="none">
+                    {/* Gradient definitions */}
+                    <defs>
+                      <linearGradient id="trustGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style={{ stopColor: "#60a5fa" }} />
+                        <stop offset="100%" style={{ stopColor: "#3b82f6" }} />
+                      </linearGradient>
+                      <linearGradient id="trustGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style={{ stopColor: "#fbbf24" }} />
+                        <stop offset="100%" style={{ stopColor: "#f59e0b" }} />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Blockchain blocks */}
+                    <rect x="30" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
+                    <rect x="85" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
+                    <rect x="140" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
+
+                    {/* Connecting lines */}
+                    <line x1="70" y1="60" x2="85" y2="60" stroke="url(#trustGrad1)" strokeWidth="2" />
+                    <line x1="125" y1="60" x2="140" y2="60" stroke="url(#trustGrad1)" strokeWidth="2" />
+
+                    {/* Bottom blocks */}
+                    <rect x="30" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
+                    <rect x="85" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
+                    <rect x="140" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
+
+                    {/* Connecting vertical lines */}
+                    <line x1="50" y1="80" x2="50" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
+                    <line x1="105" y1="80" x2="105" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
+                    <line x1="160" y1="80" x2="160" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
+
+                    {/* Center coin/payment symbol */}
+                    <circle cx="105" cy="130" r="12" fill="url(#trustGrad2)" opacity="0.8" />
+                    <text x="105" y="135" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">₹</text>
+
+                    {/* Handshake connecting elements */}
+                    <path d="M 55 145 Q 70 155 85 145" stroke="url(#trustGrad2)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                    <path d="M 125 145 Q 140 155 155 145" stroke="url(#trustGrad2)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                  </svg>
+                  <p className="text-white-50 text-sm">Web3 Payment Solutions</p>
+                </div>
+              </div>
+              <div className="p-6 bg-black-50">
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {["Next.js", "Solidity", "Sepolia", "Wagmi", "Node.js", "Groq"].map((tag) => (
+                    <span key={tag} className="px-2 py-1 bg-blue-100 text-white-50 rounded-full text-xs border border-blue-50/20">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">TrustLance</h3>
+                <p className="text-white-50 text-sm mb-4">
+                  Decentralized freelance platform with blockchain-based payments using Solidity smart contracts on Sepolia testnet, powered by Next.js, Node.js and Groq AI.
+                </p>
+                <a
+                  href="https://github.com/kapilyadav131415-creator/trustLancexhc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-white-50 hover:text-white transition-colors text-sm"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  View on GitHub
+                </a>
+              </div>
+            </div>
 
           </div>
         </div>
