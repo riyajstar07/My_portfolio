@@ -12,6 +12,10 @@ const navLinks = [
     link: "#skills",
   },
   {
+    name: "Content",
+    link: "#content",
+  },
+  {
     name: "Resume",
     link: "#resume",
   },
@@ -280,6 +284,73 @@ const socialImgs = [
   },
 ];
 
+const contentData = {
+  instagram: {
+    handle: "riyajstar_7x",
+    link: "https://www.instagram.com/riyajstar_7x?igsh=ejBzamFjdW8xNjB3&utm_source=qr",
+  },
+  photography: [
+    {
+      id: 1,
+      title: "Nature",
+      imgPath: "/images/photgraphy/img1.jpg",
+    },
+    {
+      id: 2,
+      title: "Street",
+      imgPath: "/images/photgraphy/img5.jpg",
+    },
+    {
+      id: 3,
+      title: "Sunset",
+      imgPath: "/images/photgraphy/img2.jpg",
+    },
+  ],
+  cinematography: [
+    {
+      id: 1,
+      title: "Documentary",
+      videoPath: "/images/videos/reel.mp4",
+      thumbnailPath: "/images/photography/img2.jpg",
+    },
+    {
+      id: 2,
+      title: "Event Coverage",
+      videoPath: "/images/videos/bmw.mp4",
+      thumbnailPath: "/images/photography/img2.jpg",
+    },
+    {
+      id: 3,
+      title: "Cinematic Reels",
+      videoPath: "/images/videos/reel.mp4",
+      thumbnailPath: "/images/photography/img2.jpg",
+    },
+  ],
+  edits: [
+    {
+      id: 1,
+      title: "Social Media Edits",
+      description: "Engaging edits for Instagram reels and shorts",
+      videoPath: "/videos/edits1.mp4",
+      thumbnailPath: "/images/content/edits1.jpg",
+    },
+    {
+      id: 2,
+      title: "Promotional Videos",
+      description: "Creative promotional and marketing videos",
+      videoPath: "/videos/edits2.mp4",
+      thumbnailPath: "/images/content/edits2.jpg",
+    },
+    {
+      id: 3,
+      title: "Transitions & Effects",
+      description: "Creative transitions and visual effects",
+      videoPath: "/videos/edits3.mp4",
+      thumbnailPath: "/images/content/edits3.jpg",
+    },
+  ],
+};
+
 export {
   words,
   abilities,
@@ -292,4 +363,5 @@ export {
   techStackIcons,
   techStackImgs,
   navLinks,
+  contentData,
 };

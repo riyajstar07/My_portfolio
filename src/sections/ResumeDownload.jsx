@@ -5,6 +5,8 @@ import TitleHeader from "../components/TitleHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const RESUME_PATH = "/resume/Riya_Jaiswal_Resume.pdf";
+
 const ResumeDownload = () => {
   useGSAP(() => {
     gsap.fromTo(
@@ -23,9 +25,13 @@ const ResumeDownload = () => {
     );
   });
 
+  const handleView = () => {
+    window.open(RESUME_PATH, "_blank", "noopener,noreferrer");
+  };
+
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/resume/Riya_Resume.pdf";
+    link.href = RESUME_PATH;
     link.download = "Riya_Jaiswal_Resume.pdf";
     document.body.appendChild(link);
     link.click();
@@ -43,7 +49,7 @@ const ResumeDownload = () => {
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
           title="Resume & Profile"
-          sub="📄 Download my resume to know more about me"
+          sub="📄 View or download my latest resume"
         />
 
         <div className="mt-16 grid md:grid-cols-2 gap-8">
@@ -76,8 +82,9 @@ const ResumeDownload = () => {
             </div>
 
             <p className="text-white-50 max-w-md">
-              Passionate about DSA, Web Development, and AI/ML. Active
-              contributor to tech communities and hackathon organizer.
+              A curious and driven learner building strong foundations in DSA,
+              full-stack web development, and AI/ML while contributing to
+              student tech communities and hackathon initiatives.
             </p>
           </div>
 
@@ -88,16 +95,38 @@ const ResumeDownload = () => {
                 Get My Resume
               </h3>
               <p className="text-white-50 mb-6">
-                Download my complete resume to learn more about my technical
-                skills, projects, leadership experience, and achievements.
+                Review my latest resume to explore my technical skills,
+                projects, leadership experience, and achievements in one place.
               </p>
             </div>
 
             <div className="space-y-4">
               <button
                 type="button"
-                onClick={handleDownload}
+                onClick={handleView}
                 className="w-full py-4 px-6 rounded-xl bg-blue-100 hover:bg-blue-50/30 border border-blue-50/30 text-white font-bold flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 cursor-pointer"
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12 18 18.75 12 18.75 2.25 12 2.25 12z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                View Resume
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="w-full py-4 px-6 rounded-xl bg-black-200 hover:bg-black-50 border border-blue-50/20 text-white font-bold flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 cursor-pointer"
               >
                 <svg
                   className="w-6 h-6"
