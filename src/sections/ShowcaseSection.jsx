@@ -271,7 +271,6 @@ const AppShowcase = () => {
               ["MongoDB", "Express.js", "React.js", "Node.js"],
               <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
                 <StudentPortalSVG />
-              </div>
               </div>,
               "https://github.com/riyajstar07",
               false
