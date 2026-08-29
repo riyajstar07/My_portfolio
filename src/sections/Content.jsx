@@ -96,23 +96,37 @@ const Content = () => {
               Follow me on Instagram for more creative work
             </p>
 
-            {/* Instagram Link */}
-            <a
-              href={contentData.instagram.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105"
-            >
-              <svg
-                className="w-5 h-5"
-                fill="currentColor"
-                viewBox="0 0 24 24"
+            {/* Social Links */}
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href={contentData.instagram.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105"
               >
-                <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.117.6c-.79.263-1.473.557-2.115 1.194-.657.646-.945 1.35-1.207 2.145-.27.792-.47 1.66-.53 2.948C.032 8.333.017 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.529 2.94.231.802.481 1.41 1.172 2.05.646.657 1.35.947 2.146 1.207.822.272 1.702.472 2.979.529C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.261 2.939-.529.793-.262 1.41-.504 2.046-1.172.657-.646.945-1.35 1.207-2.145.272-.822.472-1.702.529-2.979.057-1.276.072-1.683.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.261-2.148-.529-2.94-.262-.793-.502-1.41-1.172-2.05-.646-.657-1.35-.945-2.145-1.207-.822-.27-1.702-.47-2.979-.53-1.277-.057-1.683-.072-4.947-.072zM12 2.163c3.259 0 3.667.01 4.947.072 1.195.05 1.842.238 2.274.395.571.216.978.465 1.406.893.428.428.677.835.893 1.406.157.432.345 1.079.395 2.274.06 1.28.072 1.688.072 4.947s-.01 3.667-.072 4.947c-.05 1.195-.238 1.842-.395 2.274-.216.571-.465.978-.893 1.406-.428.428-.835.677-1.406.893-.432.157-1.079.345-2.274.395-1.28.06-1.688.072-4.947.072s-3.667-.01-4.947-.072c-1.195-.05-1.842-.238-2.274-.395-.571-.216-.978-.465-1.406-.893-.428-.428-.677-.835-.893-1.406-.157-.432-.345-1.079-.395-2.274-.06-1.28-.072-1.688-.072-4.947s.01-3.667.072-4.947c.05-1.195.238-1.842.395-2.274.216-.571.465-.978.893-1.406.428-.428.835-.677 1.406-.893.432-.157 1.079-.345 2.274-.395 1.28-.06 1.688-.072 4.947-.072z" />
-                <circle cx="12" cy="12" r="3.065" />
-              </svg>
-              @{contentData.instagram.handle}
-            </a>
+                <svg
+                  className="w-5 h-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.117.6c-.79.263-1.473.557-2.115 1.194-.657.646-.945 1.35-1.207 2.145-.27.792-.47 1.66-.53 2.948C.032 8.333.017 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.529 2.94.231.802.481 1.41 1.172 2.05.646.657 1.35.947 2.146 1.207.822.272 1.702.472 2.979.529C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.261 2.939-.529.793-.262 1.41-.504 2.046-1.172.657-.646.945-1.35 1.207-2.145.272-.822.472-1.702.529-2.979.057-1.276.072-1.683.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.261-2.148-.529-2.94-.262-.793-.502-1.41-1.172-2.05-.646-.657-1.35-.945-2.145-1.207-.822-.27-1.702-.47-2.979-.53-1.277-.057-1.683-.072-4.947-.072zM12 2.163c3.259 0 3.667.01 4.947.072 1.195.05 1.842.238 2.274.395.571.216.978.465 1.406.893.428.428.677.835.893 1.406.157.432.345 1.079.395 2.274.06 1.28.072 1.688.072 4.947s-.01 3.667-.072 4.947c-.05 1.195-.238 1.842-.395 2.274-.216.571-.465.978-.893 1.406-.428.428-.835.677-1.406.893-.432.157-1.079.345-2.274.395-1.28.06-1.688.072-4.947.072s-3.667-.01-4.947-.072c-1.195-.05-1.842-.238-2.274-.395-.571-.216-.978-.465-1.406-.893-.428-.428-.677-.835-.893-1.406-.157-.432-.345-1.079-.395-2.274-.06-1.28-.072-1.688-.072-4.947s.01-3.667.072-4.947c.05-1.195.238-1.842.395-2.274.216-.571.465-.978.893-1.406.428-.428.835-.677 1.406-.893.432-.157 1.079-.345 2.274-.395 1.28-.06 1.688-.072 4.947-.072z" />
+                  <circle cx="12" cy="12" r="3.065" />
+                </svg>
+                @{contentData.instagram.handle}
+              </a>
+
+              <a
+                href={contentData.youtube.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-red-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.13C19.58 3.7 12 3.7 12 3.7s-7.58 0-9.38.37A3.02 3.02 0 0 0 .5 6.2C.13 8 0 10.03 0 12s.13 4 .5 5.8a3.02 3.02 0 0 0 2.12 2.13c1.8.37 9.38.37 9.38.37s7.58 0 9.38-.37a3.02 3.02 0 0 0 2.12-2.13c.37-1.8.5-3.83.5-5.8s-.13-4-.5-5.8ZM9.75 15.5V8.5l6.5 3.5-6.5 3.5Z"/>
+                </svg>
+                YouTube
+              </a>
+            </div>
           </div>
 
           {/* Tab Navigation */}
@@ -207,14 +221,24 @@ const Content = () => {
             <p className="text-gray-400 mb-4">
               Want to see all my creative work?
             </p>
-            <a
-              href={contentData.instagram.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105"
-            >
-              Visit My Instagram
-            </a>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href={contentData.instagram.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                Visit My Instagram
+              </a>
+              <a
+                href={contentData.youtube.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg font-semibold hover:shadow-xl hover:shadow-red-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                Watch on YouTube
+              </a>
+            </div>
           </div>
         </div>
       </section>

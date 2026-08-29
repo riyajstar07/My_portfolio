@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -111,6 +111,28 @@ const AppShowcase = () => {
   const sectionRef = useRef(null);
   const project1Ref = useRef(null);
   const project2Ref = useRef(null);
+  const [activeProject, setActiveProject] = useState("aura");
+
+  const projectDetails = {
+    aura: {
+      label: "Featured build",
+      summary:
+        "AI-powered platform combining financial data, strategy generation, and autonomous analysis into one workflow.",
+      impact: "Reduced decision friction with real-time insights and guided agent workflows.",
+    },
+    portal: {
+      label: "Student dashboard",
+      summary:
+        "Performance monitoring experience for tracking academic growth, activity trends, and engagement metrics.",
+      impact: "Built for clarity, visibility, and better decision-making across academic performance.",
+    },
+    trustlance: {
+      label: "Web3 ecosystem",
+      summary:
+        "Blockchain-powered freelance infrastructure designed for secure, transparent work and payment exchange.",
+      impact: "Bridges creativity and trust with a streamlined digital payment experience.",
+    },
+  };
 
   useGSAP(() => {
     gsap.fromTo(
@@ -139,6 +161,59 @@ const AppShowcase = () => {
     });
   }, []);
 
+  const renderProjectCard = (
+    id,
+    title,
+    tags,
+    children,
+    githubLink,
+    isFeatured = false
+  ) => {
+    const isActive = activeProject === id;
+
+    return (
+      <article
+        key={id}
+        ref={id === "aura" ? project1Ref : id === "portal" ? project2Ref : null}
+        className={`project-card ${isFeatured ? "project-card-featured" : ""} ${isActive ? "active" : ""}`}
+        onClick={() => setActiveProject(id)}
+        aria-pressed={isActive}
+      >
+        <div className="project-card-inner">{children}</div>
+
+        <div className="project-card-details">
+          <span className="project-card-badge">{projectDetails[id].label}</span>
+          <h3>{title}</h3>
+          <p>{projectDetails[id].summary}</p>
+
+          <div className="project-card-impact">
+            <strong>Why it stands out</strong>
+            <span>{projectDetails[id].impact}</span>
+          </div>
+
+          <div className="project-card-footer">
+            <div className="project-tag-list">
+              {tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+
+            {githubLink && (
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+              >
+                View GitHub
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section id="work" ref={sectionRef} className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
@@ -149,11 +224,10 @@ const AppShowcase = () => {
 
         <div className="mt-16">
           <div className="grid lg:grid-cols-2 gap-8">
-            {/* Featured Project - AURA */}
-            <div
-              ref={project1Ref}
-              className="lg:col-span-2 card-border rounded-2xl overflow-hidden group cursor-pointer"
-            >
+            {renderProjectCard(
+              "aura",
+              "AURA - AI Financial Intelligence Platform",
+              ["React.js", "GPT-4.1", "Node.js", "Azure"],
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="bg-black-100 p-8 flex items-center justify-center min-h-[300px]">
                   <FinancialPlatformSVG />
@@ -170,13 +244,14 @@ const AppShowcase = () => {
                     AURA - AI Financial Intelligence Platform
                   </h2>
                   <p className="text-white-50 mb-6">
-                    An AI-powered financial intelligence platform featuring a multi-agent system built with OpenAI's GPT-4.1 and Node.js. 
+                    An AI-powered financial intelligence platform featuring a multi-agent system built with OpenAI's GPT-4.1 and Node.js.
                     Provides proactive, personalized financial strategies with real-time market data integration.
                   </p>
                   <a
                     href="https://github.com/Aryanjstar/AURA---THE-FINANCE-AI"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-2 text-white-50 hover:text-white transition-colors w-fit"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -185,49 +260,30 @@ const AppShowcase = () => {
                     View on GitHub
                   </a>
                 </div>
-              </div>
-            </div>
+              </div>,
+              "https://github.com/Aryanjstar/AURA---THE-FINANCE-AI",
+              true
+            )}
 
-            {/* Project 2 */}
-            <div
-              ref={project2Ref}
-              className="card-border rounded-2xl overflow-hidden group cursor-pointer"
-            >
+            {renderProjectCard(
+              "portal",
+              "Student Monitoring Portal",
+              ["MongoDB", "Express.js", "React.js", "Node.js"],
               <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
                 <StudentPortalSVG />
               </div>
-              <div className="p-6 bg-black-50">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {["MongoDB", "Express.js", "React.js", "Node.js"].map((tag) => (
-                    <span key={tag} className="px-2 py-1 bg-blue-100 text-white-50 rounded-full text-xs border border-blue-50/20">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">Student Monitoring Portal</h3>
-                <p className="text-white-50 text-sm mb-4">
-                  Real-time academic tracking system with MERN Stack for comprehensive student performance monitoring.
-                </p>
-                <a
-                  href="https://github.com/riyajstar07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white-50 hover:text-white transition-colors text-sm"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+              </div>,
+              "https://github.com/riyajstar07",
+              false
+            )}
 
-            {/* Project 3 - TrustLance */}
-            <div className="card-border rounded-2xl overflow-hidden group cursor-pointer">
+            {renderProjectCard(
+              "trustlance",
+              "TrustLance",
+              ["Next.js", "Solidity", "Sepolia", "Wagmi", "Node.js", "Groq"],
               <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
                 <div className="text-center">
                   <svg className="w-24 h-24 mx-auto mb-4" viewBox="0 0 200 200" fill="none">
-                    {/* Gradient definitions */}
                     <defs>
                       <linearGradient id="trustGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" style={{ stopColor: "#60a5fa" }} />
@@ -239,62 +295,32 @@ const AppShowcase = () => {
                       </linearGradient>
                     </defs>
 
-                    {/* Blockchain blocks */}
                     <rect x="30" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
                     <rect x="85" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
                     <rect x="140" y="40" width="40" height="40" rx="8" stroke="url(#trustGrad1)" strokeWidth="2" fill="none" />
 
-                    {/* Connecting lines */}
                     <line x1="70" y1="60" x2="85" y2="60" stroke="url(#trustGrad1)" strokeWidth="2" />
                     <line x1="125" y1="60" x2="140" y2="60" stroke="url(#trustGrad1)" strokeWidth="2" />
 
-                    {/* Bottom blocks */}
                     <rect x="30" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
                     <rect x="85" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
                     <rect x="140" y="100" width="40" height="40" rx="8" stroke="url(#trustGrad2)" strokeWidth="2" fill="none" />
 
-                    {/* Connecting vertical lines */}
                     <line x1="50" y1="80" x2="50" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
                     <line x1="105" y1="80" x2="105" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
                     <line x1="160" y1="80" x2="160" y2="100" stroke="url(#trustGrad1)" strokeWidth="2" />
 
-                    {/* Center coin/payment symbol */}
                     <circle cx="105" cy="130" r="12" fill="url(#trustGrad2)" opacity="0.8" />
                     <text x="105" y="135" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">₹</text>
 
-                    {/* Handshake connecting elements */}
                     <path d="M 55 145 Q 70 155 85 145" stroke="url(#trustGrad2)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
                     <path d="M 125 145 Q 140 155 155 145" stroke="url(#trustGrad2)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
                   </svg>
                   <p className="text-white-50 text-sm">Web3 Payment Solutions</p>
                 </div>
-              </div>
-              <div className="p-6 bg-black-50">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {["Next.js", "Solidity", "Sepolia", "Wagmi", "Node.js", "Groq"].map((tag) => (
-                    <span key={tag} className="px-2 py-1 bg-blue-100 text-white-50 rounded-full text-xs border border-blue-50/20">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">TrustLance</h3>
-                <p className="text-white-50 text-sm mb-4">
-                  Decentralized freelance platform with blockchain-based payments using Solidity smart contracts on Sepolia testnet, powered by Next.js, Node.js and Groq AI.
-                </p>
-                <a
-                  href="https://github.com/riyajstar07/TrustLance"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white-50 hover:text-white transition-colors text-sm"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  View on GitHub
-                </a>
-              </div>
-            </div>
-
+              </div>,
+              "https://github.com/riyajstar07/TrustLance"
+            )}
           </div>
         </div>
       </div>

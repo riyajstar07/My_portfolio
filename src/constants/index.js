@@ -183,7 +183,7 @@ const expCards = [
     imgPath: "/images/logos/ABES_Logo_2.png",
     logoPath: "/images/logos/ABES_Logo_2.png",
     title: "Treasurer - DS/AI Club",
-    date: "October 2025 - Present",
+    date: "October 2025 - AUG 2026",
     responsibilities: [
       "Managing club finances and budget allocation for technical events.",
       "Coordinating with team members for organizing workshops and coding sessions.",
@@ -195,7 +195,7 @@ const expCards = [
     imgPath: "/images/logos/noidagdg.jpeg",
     logoPath: "/images/logos/noidagdg.jpeg",
     title: "Acting General - GDG ABESEC",
-    date: "September 2025 - Present",
+    date: "September 2025 - September 2026",
     responsibilities: [
       "Planning and executing Google Developer Group events and workshops.",
       "Managing promotions and social media to increase community engagement.",
@@ -207,7 +207,7 @@ const expCards = [
     imgPath: "/images/logos/trishul.jpeg",
     logoPath: "/images/logos/trishul.jpeg",
     title: "Social Media Head - Trishul",
-    date: "October 2025 - Present",
+    date: "October 2025 - July 2026",
     responsibilities: [
       "Creating engaging content strategies for social media platforms.",
       "Managing digital presence and brand identity of the club.",
@@ -219,7 +219,7 @@ const expCards = [
     imgPath: "/images/logos/tuf_circuar_logo.png",
     logoPath: "/images/logos/tuf_circuar_logo.png",
     title: "Campus Ambassador - TakeUForward (TUF)",
-    date: "2025 - Present",
+    date: "July 2025 - Nov 2025",
     responsibilities: [
       "Promoting TakeUForward's DSA courses and content by Raj Vikramaditya (Striver).",
       "Organizing study groups and coding sessions for DSA preparation.",
@@ -315,6 +315,10 @@ const contentData = {
   instagram: {
     handle: "riyajstar_7x",
     link: "https://www.instagram.com/riyajstar_7x?igsh=ejBzamFjdW8xNjB3&utm_source=qr",
+  },
+  youtube: {
+    handle: "@riyajstar_7x",
+    link: "https://www.youtube.com/@riyajstar_7x",
   },
   photography: [
     {
