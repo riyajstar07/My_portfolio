@@ -282,7 +282,7 @@ const AppShowcase = () => {
                   Decentralized freelance platform with blockchain-based payments using Solidity smart contracts on Sepolia testnet, powered by Next.js, Node.js and Groq AI.
                 </p>
                 <a
-                  href="https://github.com/kapilyadav131415-creator/trustLancexhc"
+                  href="https://github.com/riyajstar07/TrustLance"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-white-50 hover:text-white transition-colors text-sm"

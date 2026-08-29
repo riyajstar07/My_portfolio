@@ -8,6 +8,10 @@ const navLinks = [
     link: "#experience",
   },
   {
+    name: "Achievements",
+    link: "#achievements",
+  },
+  {
     name: "Skills",
     link: "#skills",
   },
@@ -16,12 +20,12 @@ const navLinks = [
     link: "#content",
   },
   {
-    name: "Resume",
-    link: "#resume",
-  },
-  {
     name: "Testimonials",
     link: "#testimonials",
+  },
+  {
+    name: "Resume",
+    link: "#resume",
   },
 ];
 
@@ -135,6 +139,29 @@ const techStackIcons = [
     modelPath: "/models/git-svg-transformed.glb",
     scale: 0.05,
     rotation: [0, -Math.PI / 4, 0],
+  },
+];
+
+const achievements = [
+  {
+    title: "Pragyaan Hackathon – ABESEC CSE-DS Dept.",
+    description:
+      "Clinched 1st Prize among 50+ teams as part of a 6-member cross-year team, earning cash award and technical recognition.",
+  },
+  {
+    title: "Google Cloud Agentic AI Day Hackathon",
+    description:
+      "Advanced to the final round at BIEC Bengaluru by engineering AURA, a multi-agent financial intelligence platform.",
+  },
+  {
+    title: "SGU Hackathon 2.0",
+    description:
+      "Ranked Top 10 among 200+ competing teams in a 24-hour hackathon.",
+  },
+  {
+    title: "NamasteDev × OpenAI",
+    description:
+      "Ranked Top 40 among 2989+ competing teams in a 4-days hackathon.",
   },
 ];
 
@@ -356,6 +383,7 @@ export {
   abilities,
   logoIconsList,
   counterItems,
+  achievements,
   expCards,
   expLogos,
   testimonials,

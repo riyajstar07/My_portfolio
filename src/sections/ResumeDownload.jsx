@@ -5,7 +5,7 @@ import TitleHeader from "../components/TitleHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const RESUME_PATH = "/resume/Riya_Jaiswal_Resume.pdf";
+const RESUME_PATH = "/resume/riya_resume.pdf";
 
 const ResumeDownload = () => {
   useGSAP(() => {
@@ -32,7 +32,7 @@ const ResumeDownload = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = RESUME_PATH;
-    link.download = "Riya_Jaiswal_Resume.pdf";
+    link.download = "riya_resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
