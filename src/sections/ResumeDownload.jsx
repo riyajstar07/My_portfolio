@@ -5,7 +5,7 @@ import TitleHeader from "../components/TitleHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const RESUME_PATH = "/resume/riya_resume.pdf";
+const RESUME_PATH = "/resume/Riya_Resume.pdf";
 
 const ResumeDownload = () => {
   useGSAP(() => {
@@ -32,7 +32,7 @@ const ResumeDownload = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = RESUME_PATH;
-    link.download = "riya_resume.pdf";
+    link.download = "Riya_Jaiswal_Resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -49,7 +49,7 @@ const ResumeDownload = () => {
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
           title="Resume & Profile"
-          sub="📄 View or download my latest resume"
+          sub="View or download my latest resume"
         />
 
         <div className="mt-16 grid md:grid-cols-2 gap-8">
@@ -66,7 +66,7 @@ const ResumeDownload = () => {
               Riya Jaiswal
             </h2>
             <p className="text-white-50 text-lg mb-4">
-              B.Tech CSE (Data Science) • ABES EC '27
+              Final-year B.Tech CSE (Data Science) • ABES EC '27
             </p>
 
             {/* TUF Campus Ambassador Badge */}
@@ -77,14 +77,14 @@ const ResumeDownload = () => {
                 className="w-6 h-6 rounded-full"
               />
               <span className="text-white-50 text-sm font-medium">
-                Campus Ambassador - TakeUForward
+                Frontend Developer Intern - BarterNow
               </span>
             </div>
 
             <p className="text-white-50 max-w-md">
-              A curious and driven learner building strong foundations in DSA,
-              full-stack web development, and AI/ML while contributing to
-              student tech communities and hackathon initiatives.
+              Builds and deploys full-stack and agentic AI products with React,
+              Next.js, Azure OpenAI, LangChain and MongoDB. Seeking SDE,
+              Full-Stack and GenAI roles.
             </p>
           </div>
 
@@ -95,8 +95,8 @@ const ResumeDownload = () => {
                 Get My Resume
               </h3>
               <p className="text-white-50 mb-6">
-                Review my latest resume to explore my technical skills,
-                projects, leadership experience, and achievements in one place.
+                My latest one-page resume covering experience, projects,
+                technical skills and hackathon achievements.
               </p>
             </div>
 
@@ -179,7 +179,7 @@ const ResumeDownload = () => {
             <p className="text-white-50 text-sm mt-1">Major Projects</p>
           </div>
           <div className="card-border rounded-xl p-6 text-center">
-            <p className="text-3xl font-bold text-white">50+</p>
+            <p className="text-3xl font-bold text-white">40+</p>
             <p className="text-white-50 text-sm mt-1">Sports Medals</p>
           </div>
           <div className="card-border rounded-xl p-6 text-center">

@@ -117,8 +117,8 @@ const AppShowcase = () => {
     aura: {
       label: "Featured build",
       summary:
-        "AI-powered platform combining financial data, strategy generation, and autonomous analysis into one workflow.",
-      impact: "Reduced decision friction with real-time insights and guided agent workflows.",
+        "5-agent AI finance platform on GPT-4.1 with RAG, Agent2Agent (A2A) shared context, and MCP integration exposing 6 Fi.Money API tools.",
+      impact: "Cut complex-query latency by 60% through parallel agent routing; traced and monitored with LangSmith.",
     },
     portal: {
       label: "Student dashboard",
@@ -129,8 +129,8 @@ const AppShowcase = () => {
     trustlance: {
       label: "Web3 ecosystem",
       summary:
-        "Blockchain-powered freelance infrastructure designed for secure, transparent work and payment exchange.",
-      impact: "Bridges creativity and trust with a streamlined digital payment experience.",
+        "Decentralized freelance marketplace with milestone-based smart-contract escrow and DAO-based dispute resolution.",
+      impact: "AI Oracle built on Groq LLM evaluates milestone submissions via structured JSON outputs and records results on-chain.",
     },
   };
 
@@ -218,34 +218,34 @@ const AppShowcase = () => {
     <section id="work" ref={sectionRef} className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
-          title="My Projects"
-          sub="🚀 Showcasing my technical creations"
+          title="Selected Projects"
+          sub="Showcasing my technical creations"
         />
 
         <div className="mt-16">
           <div className="grid lg:grid-cols-2 gap-8">
             {renderProjectCard(
               "aura",
-              "AURA - AI Financial Intelligence Platform",
-              ["React.js", "GPT-4.1", "Node.js", "Azure"],
+              "AURA – Agentic Finance AI",
+              ["Azure OpenAI", "Python", "LangChain", "MongoDB", "Socket.IO"],
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="bg-black-100 p-8 flex items-center justify-center min-h-[300px]">
                   <FinancialPlatformSVG />
                 </div>
                 <div className="p-8 flex flex-col justify-center bg-black-50">
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {["React.js", "GPT-4.1", "Node.js", "Azure"].map((tag) => (
+                    {["Azure OpenAI", "Python", "LangChain", "MongoDB", "Socket.IO"].map((tag) => (
                       <span key={tag} className="px-3 py-1 bg-blue-100 text-white-50 rounded-full text-sm border border-blue-50/20">
                         {tag}
                       </span>
                     ))}
                   </div>
                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                    AURA - AI Financial Intelligence Platform
+                    AURA – Agentic Finance AI
                   </h2>
                   <p className="text-white-50 mb-6">
-                    An AI-powered financial intelligence platform featuring a multi-agent system built with OpenAI's GPT-4.1 and Node.js.
-                    Provides proactive, personalized financial strategies with real-time market data integration.
+                    A 5-agent AI finance platform on GPT-4.1 with RAG, Agent2Agent shared context and MCP integration.
+                    Google Cloud Agentic AI Day Hackathon finalist.
                   </p>
                   <a
                     href="https://github.com/Aryanjstar/AURA---THE-FINANCE-AI"
@@ -278,8 +278,8 @@ const AppShowcase = () => {
 
             {renderProjectCard(
               "trustlance",
-              "TrustLance",
-              ["Next.js", "Solidity", "Sepolia", "Wagmi", "Node.js", "Groq"],
+              "TrustLance – Freelance Marketplace + LLM Oracle",
+              ["Next.js", "TypeScript", "Wagmi", "Ethers.js", "Groq API"],
               <div className="bg-black-100 p-6 min-h-[200px] flex items-center justify-center">
                 <div className="text-center">
                   <svg className="w-24 h-24 mx-auto mb-4" viewBox="0 0 200 200" fill="none">

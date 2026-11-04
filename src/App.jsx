@@ -8,7 +8,7 @@ import Hero from "./sections/Hero";
 import ShowcaseSection from "./sections/ShowcaseSection";
 import LogoShowcase from "./sections/LogoShowcase";
 import FeatureCards from "./sections/FeatureCards";
-import Content from "./sections/Content";
+import CreatorNote from "./sections/CreatorNote";
 import Navbar from "./components/NavBar";
 import ResumeDownload from "./sections/ResumeDownload";
 
@@ -24,8 +24,8 @@ const App = () => (
     <TechStack />
     <ResumeDownload />
     <Testimonials />
-    <Content />
     <Contact />
+    <CreatorNote />
     <Footer />
   </>
 );

@@ -66,8 +66,8 @@ const Testimonials = () => {
     <section id="testimonials" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
-          title="What People Say About Me?"
-          sub="⭐️ Recommendations from colleagues and mentors"
+          title="What People Say"
+          sub="Recommendations from colleagues and mentors"
         />
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">

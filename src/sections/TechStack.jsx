@@ -30,8 +30,8 @@ const TechStack = () => {
     <div id="skills" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
-          title="My Technical Skills"
-          sub="🛠️ Technologies I Work With"
+          title="Technical Skills"
+          sub="Technologies I Work With"
         />
         
         {/* Responsive grid layout */}

@@ -7,7 +7,7 @@ import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
-  const traits = ["AI", "Tech", "Content", "Photography", "Design"];
+  const traits = ["React", "Next.js", "LangChain", "Azure OpenAI", "MongoDB"];
 
   useGSAP(() => {
     gsap.fromTo(
@@ -25,7 +25,7 @@ const Hero = () => {
 
       <div className="hero-layout relative z-10">
         <header className="hero-copy">
-          <div className="hero-badge">Engineer • Creator • Photographer</div>
+          <div className="hero-badge">Full-Stack • GenAI • Developer</div>
 
           <div className="hero-text">
             <h1>
@@ -53,11 +53,11 @@ const Hero = () => {
           </div>
 
           <p className="hero-subtitle">
-            I build ideas into products, visuals, and experiences where code,
-            content, and creativity move together with purpose.
+            Final-year B.Tech CSE (Data Science) student building full-stack
+            and agentic AI products. Frontend Developer Intern at BarterNow.
           </p>
 
-          <div className="hero-tags" aria-label="Core interests">
+          <div className="hero-tags" aria-label="Core stack">
             {traits.map((trait) => (
               <span key={trait} className="hero-tag">
                 {trait}
@@ -75,8 +75,8 @@ const Hero = () => {
         <figure className="hero-visual">
           <div className="hero-visual-glow" />
           <div className="hero-floating-card card-one">AI • Tech</div>
-          <div className="hero-floating-card card-two">Content</div>
-          <div className="hero-floating-card card-three">Photography</div>
+          <div className="hero-floating-card card-two">Full-Stack</div>
+          <div className="hero-floating-card card-three">GenAI</div>
           <div className="hero-3d-layout">
             <HeroExperience />
           </div>

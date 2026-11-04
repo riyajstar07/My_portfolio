@@ -96,8 +96,8 @@ const Experience = () => {
     >
       <div className="w-full h-full md:px-20 px-5">
         <TitleHeader
-          title="Leadership & Activities"
-          sub="🎯 My Journey & Contributions"
+          title="Experience & Leadership"
+          sub="My Journey & Contributions"
         />
         <div className="mt-32 relative">
           <div className="relative z-50 xl:space-y-32 space-y-10">
@@ -105,9 +105,11 @@ const Experience = () => {
               <div key={card.title} className="exp-card-wrapper">
                 <div className="xl:w-2/6">
                   <GlowCard card={card}>
-                    <div>
-                      <img src={card.imgPath} alt="exp-img" />
-                    </div>
+                    {card.imgPath && (
+                      <div>
+                        <img src={card.imgPath} alt="exp-img" />
+                      </div>
+                    )}
                   </GlowCard>
                 </div>
                 <div className="xl:w-4/6">
@@ -118,12 +120,16 @@ const Experience = () => {
                     </div>
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                       <div className="timeline-logo">
-                        <img src={card.logoPath} alt="logo" />
+                        {card.logoPath ? (
+                          <img src={card.logoPath} alt="logo" />
+                        ) : (
+                          <span className="font-bold text-white-50 md:text-xl text-sm">{card.initials}</span>
+                        )}
                       </div>
                       <div>
                         <h1 className="font-semibold text-3xl">{card.title}</h1>
                         <p className="my-5 text-white-50">
-                          🗓️&nbsp;{card.date}
+                          {card.date}
                         </p>
                         <p className="text-[#839CB5] italic">
                           Responsibilities

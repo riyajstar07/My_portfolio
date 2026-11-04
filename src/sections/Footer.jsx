@@ -33,7 +33,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="flex flex-col justify-center">
-          <p className="text-white-50">Riya Jaiswal • Portfolio 2026</p>
+          <p className="text-white-50">Riya Jaiswal • Full-Stack &amp; GenAI Developer</p>
         </div>
         <div className="socials">
           {socialLinks.map((social, index) => (

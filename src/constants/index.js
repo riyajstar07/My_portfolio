@@ -16,10 +16,6 @@ const navLinks = [
     link: "#skills",
   },
   {
-    name: "Content",
-    link: "#content",
-  },
-  {
     name: "Testimonials",
     link: "#testimonials",
   },
@@ -41,10 +37,10 @@ const words = [
 ];
 
 const counterItems = [
-  { value: 2, suffix: "+", label: "Years of Learning" },
-  { value: 50, suffix: "+", label: "Sports Medals" },
-  { value: 5, suffix: "+", label: "Major Projects" },
-  { value: 500, suffix: "+", label: "LinkedIn Connections" },
+  { value: 100, suffix: "+", label: "Students Mentored" },
+  { value: 5, suffix: "+", label: "Technical Workshops Led" },
+  { value: 4, suffix: "", label: "Hackathon Wins & Finals" },
+  { value: 40, suffix: "+", label: "Sports Medals" },
 ];
 
 // Tech Stack Logos for marquee section
@@ -167,6 +163,16 @@ const achievements = [
 
 const expCards = [
   {
+    review: "Building and shipping user-facing features for an AI-powered brand sponsorship platform, working closely with design and backend teams.",
+    initials: "BN",
+    title: "Frontend Developer Intern - BarterNow",
+    date: "Sep 2026 - Present · Remote",
+    responsibilities: [
+      "Building and shipping user-facing features for an AI-powered brand sponsorship platform, focusing on a smooth and responsive user experience.",
+      "Collaborating with design and backend teams to translate designs into reusable UI components and integrate frontend flows with backend APIs.",
+    ],
+  },
+  {
     review: "Riya was instrumental in making HackHaven 2.0 a massive success. Her coordination skills and technical expertise brought 200+ participants together for an unforgettable 24-hour hackathon.",
     imgPath: "/images/logos/ABES_Logo_2.png",
     logoPath: "/images/logos/ABES_Logo_2.png",
@@ -215,15 +221,14 @@ const expCards = [
     ],
   },
   {
-    review: "As Campus Ambassador for TakeUForward, Riya bridges the gap between students and quality DSA content, helping peers excel in their coding journey.",
+    review: "As Campus Ambassador for TakeUForward, Riya bridged the gap between students and quality DSA content, helping peers build consistency for contests and placements.",
     imgPath: "/images/logos/tuf_circuar_logo.png",
     logoPath: "/images/logos/tuf_circuar_logo.png",
     title: "Campus Ambassador - TakeUForward (TUF)",
-    date: "July 2025 - Nov 2025",
+    date: "Jan 2025 - Nov 2025",
     responsibilities: [
-      "Promoting TakeUForward's DSA courses and content by Raj Vikramaditya (Striver).",
-      "Organizing study groups and coding sessions for DSA preparation.",
-      "Mentoring juniors on effective DSA learning strategies.",
+      "Led 5+ technical workshops on Data Structures & Algorithms, web development, and competitive programming, upskilling 100+ students and increasing contest participation by 40%.",
+      "Mentored students through hands-on coding sessions and doubt-solving, helping them build problem-solving consistency for contests and placements.",
     ],
   },
 ];
@@ -311,77 +316,6 @@ const socialImgs = [
   },
 ];
 
-const contentData = {
-  instagram: {
-    handle: "riyajstar_7x",
-    link: "https://www.instagram.com/riyajstar_7x?igsh=ejBzamFjdW8xNjB3&utm_source=qr",
-  },
-  youtube: {
-    handle: "@riyajstar_7x",
-    link: "https://www.youtube.com/@riyajstar_7x",
-  },
-  photography: [
-    {
-      id: 1,
-      title: "Nature",
-      imgPath: "/images/photgraphy/img1.jpg",
-    },
-    {
-      id: 2,
-      title: "Street",
-      imgPath: "/images/photgraphy/img5.jpg",
-    },
-    {
-      id: 3,
-      title: "Sunset",
-      imgPath: "/images/photgraphy/img2.jpg",
-    },
-  ],
-  cinematography: [
-    {
-      id: 1,
-      title: "Documentary",
-      videoPath: "/images/videos/reel.mp4",
-      thumbnailPath: "/images/photography/img2.jpg",
-    },
-    {
-      id: 2,
-      title: "Event Coverage",
-      videoPath: "/images/videos/bmw.mp4",
-      thumbnailPath: "/images/photography/img2.jpg",
-    },
-    {
-      id: 3,
-      title: "Cinematic Reels",
-      videoPath: "/images/videos/reel.mp4",
-      thumbnailPath: "/images/photography/img2.jpg",
-    },
-  ],
-  edits: [
-    {
-      id: 1,
-      title: "Social Media Edits",
-      description: "Engaging edits for Instagram reels and shorts",
-      videoPath: "/videos/edits1.mp4",
-      thumbnailPath: "/images/content/edits1.jpg",
-    },
-    {
-      id: 2,
-      title: "Promotional Videos",
-      description: "Creative promotional and marketing videos",
-      videoPath: "/videos/edits2.mp4",
-      thumbnailPath: "/images/content/edits2.jpg",
-    },
-    {
-      id: 3,
-      title: "Transitions & Effects",
-      description: "Creative transitions and visual effects",
-      videoPath: "/videos/edits3.mp4",
-      thumbnailPath: "/images/content/edits3.jpg",
-    },
-  ],
-};
-
 export {
   words,
   abilities,
@@ -395,5 +329,4 @@ export {
   techStackIcons,
   techStackImgs,
   navLinks,
-  contentData,
 };
