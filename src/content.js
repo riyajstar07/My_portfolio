@@ -66,6 +66,12 @@ export const campus = [
     dates: "Oct 2025 – Jul 2026",
     note: "Managed the budget for workshops and coding sessions.",
   },
+  {
+    org: "Sports",
+    role: "60+ medals",
+    dates: "school, college and district",
+    note: "Always ready for a game. District-level gold in chess and race, and silver in badminton and cricket.",
+  },
 ];
 
 export const awards = [

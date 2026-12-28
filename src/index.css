@@ -283,7 +283,10 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 .job li::marker { color: var(--link); }
 .dates { color: var(--soft); font: 400 0.875rem/1.6 var(--mono); letter-spacing: -0.02em; }
 .sub { margin: 2.5rem 0 1.25rem; }
-.campus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+/* Five cards: three, then two wider ones */
+.campus { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.25rem 2rem; }
+.campus article { grid-column: span 2; }
+.campus article:nth-child(n + 4) { grid-column: span 3; }
 .campus article { display: grid; gap: 0.4rem; align-content: start; padding-top: 1rem; border-top: 3px solid var(--text); }
 
 /* Awards */
@@ -322,7 +325,6 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 .profiles a { display: grid; padding: 1rem 0; border-top: 1.5px solid currentColor; text-decoration: none; }
 .profiles a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
 .profiles span { font: 400 0.875rem/1.6 var(--mono); letter-spacing: -0.02em; }
-.creator { max-width: 46rem; }
 .creator a { font-weight: 650; }
 .contact footer { padding: 1.25rem 0; border-top: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); font-size: 0.9375rem; }
 
@@ -335,6 +337,8 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
   .demos, .specs { grid-template-columns: minmax(0, 1fr); }
   .specs div + div { border-left: 0; border-top: 1px solid var(--rule); }
   .campus, .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus article, .campus article:nth-child(n + 4) { grid-column: auto; }
+  .campus article:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {

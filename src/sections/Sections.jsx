@@ -128,9 +128,6 @@ export const Contact = () => {
       <p className="creator">
         I&rsquo;m also a photographer and content creator.{" "}
         <a href={links.photography} target="_blank" rel="noreferrer">See my photography portfolio</a>
-        <br />
-        And a sportsperson, always ready for a game: 60+ medals across school, college and district, with district-level
-        gold in chess and race, and silver in badminton and cricket.
       </p>
       <footer>© {new Date().getFullYear()} Riya Jaiswal, Ghaziabad (Delhi NCR), India</footer>
     </section>
