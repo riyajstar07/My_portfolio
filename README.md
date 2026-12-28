@@ -1,7 +1,6 @@
 # Riya Jaiswal's portfolio
 
-The source of [riyajaiswal.com](https://riyajaiswal.com). A lens over the headline shows the markup behind it,
-and on the WasteRoute page a lens over the dashboard shows the code that runs behind each part.
+The source of [riyajaiswal.com](https://riyajaiswal.com). On the WasteRoute page, a lens over the dashboard shows the code that runs behind each part.
 
 Built with React 19 and Vite, with plain CSS.
 

@@ -128,17 +128,10 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 /* Hero: the headline is the picture */
 .hero { overflow: hidden; background: var(--field); color: var(--field-text); padding: clamp(3rem, 7vw, 6.5rem) var(--gutter) clamp(3rem, 6vw, 5.5rem); }
 .hero > * { max-width: 1400px; margin-inline: auto; }
-.headline { --r: clamp(120px, 13vw, 190px); --x: 86%; --y: 70%; position: relative; font-size: clamp(2.5rem, 8.6vw, 8.5rem); animation: slide-in 2.4s 0.4s cubic-bezier(0.4, 0, 0.1, 1) backwards; }
-.headline.following { animation: none; }
-@keyframes slide-in { from { --x: -20%; --y: 20%; } }
-.hero h1 { font-size: 1em; line-height: 1; color: var(--field-title); }
-.line { display: block; height: 1.04em; line-height: 1.04; white-space: nowrap; }
-.quiet, .source .line { font-family: var(--mono); font-weight: 400; font-stretch: normal; letter-spacing: -0.075em; word-spacing: -0.22em; }
-.quiet { color: var(--mark); }
-.quiet, .source .line { font-size: 0.86em; height: 1.21em; line-height: 1.21; }
-/* The box-shadow paints the lens past the edges of the headline */
-.source { position: absolute; inset: 0; background: var(--wine); box-shadow: 0 0 0 250px var(--wine); color: var(--wine-text); clip-path: circle(var(--r) at var(--x) var(--y)); }
-.source i { font-style: normal; color: var(--mint); }
+.hero h1 { font-size: clamp(2.2rem, 8.6vw, 8.5rem); line-height: 1; color: var(--field-title); }
+.line { display: block; line-height: 1.04; white-space: nowrap; }
+.quiet { font: 400 0.86em/1.21 var(--mono); letter-spacing: -0.075em; word-spacing: -0.22em; color: var(--mark); }
+
 .hero-side { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2.5rem; margin-top: clamp(2rem, 4.5vw, 4rem); font-weight: 500; }
 .hero-side p { max-width: 36rem; font-size: 1.125rem; }
 
@@ -352,7 +345,7 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 @media (max-width: 640px) {
   .nav { gap: 0.5rem; }
   .tool kbd { display: none; }
-  .headline { font-size: 9.4vw; --r: 46px; --x: 87%; --y: 88%; }
+  .hero h1 { font-size: 9.4vw; }
   .spots .wide { display: none; }
   .stage { aspect-ratio: 5 / 6; --r: 148px; }
   .stage.all { --r: 1900px; }
