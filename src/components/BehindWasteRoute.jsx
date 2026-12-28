@@ -8,7 +8,7 @@ const blocks = [
   { at: [0, 0, 194, 606], call: "hasRole(\"ADMIN\")", code: "requestMatchers(\n \"/admin/**\",\n \"/dashboard/**\",\n \"/reports/**\")\n\nJWT on every call\nvalid for 12 h" },
   { at: [224, 14, 420, 62], call: "every 30 s", code: "setInterval(load, 30000)" },
   { at: [660, 14, 277, 62], call: "GET /reports/export", code: "last 200 dumps → CSV" },
-  { at: [224, 87, 713, 76], call: "GET /ai/admin-summary", code: "dashboard.summary() → Claude → 3 to 4 sentences in simple Hindi" },
+  { at: [224, 87, 713, 76], call: "GET /ai/admin-summary", code: "dashboard.summary()\n  → Claude → 3 to 4 sentences in simple Hindi" },
   { at: [224, 183, 142, 91], call: "tons", code: "sum(loadTons)\nwhere dumpedAt\n  > startOfDay" },
   { at: [367, 183, 142, 91], call: "trips", code: "countBy\nDumpedAtAfter(\n  startOfDay)" },
   { at: [510, 183, 142, 91], call: "escalations", code: "red for 4 h\n.filter(\n ::isEscalated)" },
