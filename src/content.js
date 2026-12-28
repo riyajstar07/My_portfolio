@@ -75,15 +75,6 @@ export const awards = [
   { result: "38th", of: "of 2,989+ developers", name: "NamasteDev × OpenAI", note: "A four-day hackathon." },
 ];
 
-// As told by Riya, December 2026
-export const sports = {
-  count: "60+",
-  medals: [
-    { medal: "Gold", games: ["Chess", "Race"] },
-    { medal: "Silver", games: ["Badminton", "Cricket"] },
-  ],
-};
-
 export const skills = [
   { side: "front", title: "The part you see", groups: [["", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"]]] },
   {

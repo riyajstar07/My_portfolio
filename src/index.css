@@ -316,19 +316,6 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 /* Resume */
 .ticket { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; justify-content: space-between; padding: 1.75rem 0; border-block: 1px solid var(--rule); }
 
-/* Sports */
-.sports { padding-top: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: end; }
-.sports h2 { margin-bottom: 1rem; }
-.medal-count { max-width: 17rem; line-height: 1.4; }
-.medal-count strong { display: block; font-size: clamp(4.5rem, 10vw, 9rem); font-weight: 750; font-stretch: 118%; line-height: 0.95; letter-spacing: -0.06em; color: var(--mark); }
-.medals { display: grid; }
-.medals div { display: grid; gap: 0.15rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
-.medals dt { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; color: var(--soft); }
-.medals dt::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--disc); box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.18); }
-.medals dd { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
-.gold { --disc: #e9b11c; }
-.silver { --disc: #b4bac4; }
-
 /* Contact is dark in both themes */
 .contact {
   --field: #3a0a18; --field-text: #ffdfe2; --field-title: #ff7378; --solid: #ff6469; --on-solid: #22060f;
@@ -342,6 +329,7 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 .profiles a { display: grid; padding: 1rem 0; border-top: 1.5px solid currentColor; text-decoration: none; }
 .profiles a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
 .profiles span { font: 400 0.875rem/1.6 var(--mono); letter-spacing: -0.02em; }
+.creator { max-width: 46rem; }
 .creator a { font-weight: 650; }
 .contact footer { padding: 1.25rem 0; border-top: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); font-size: 0.9375rem; }
 
@@ -357,7 +345,7 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 }
 
 @media (max-width: 760px) {
-  .cards, .card.wasteroute, .page-head, .split, .facts, .skills, .job, .sports { grid-template-columns: minmax(0, 1fr); }
+  .cards, .card.wasteroute, .page-head, .split, .facts, .skills, .job { grid-template-columns: minmax(0, 1fr); }
   .facts div + div { border-left: 0; border-top: 1px solid var(--rule); }
 }
 

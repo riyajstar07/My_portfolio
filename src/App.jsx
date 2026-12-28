@@ -5,7 +5,7 @@ import { projects } from "./projects";
 import Hero from "./sections/Hero";
 import ProjectPage from "./sections/ProjectPage";
 import Projects from "./sections/Projects";
-import { Awards, Contact, Experience, Resume, Skills, Sports } from "./sections/Sections";
+import { Awards, Contact, Experience, Resume, Skills } from "./sections/Sections";
 import { useTheme } from "./theme";
 
 const siteTitle = document.title;
@@ -64,7 +64,6 @@ const App = () => {
             <Awards />
             <Skills />
             <Resume />
-            <Sports />
           </>
         )}
         <Contact />

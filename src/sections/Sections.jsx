@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { awards, campus, certificates, jobs, links, skills, sports } from "../content";
+import { awards, campus, certificates, jobs, links, skills } from "../content";
 
 export const Experience = () => (
   <section id="experience" className="stop">
@@ -98,21 +98,6 @@ const profiles = [
   ["YouTube", "@riyajstar_7x", links.youtube],
 ];
 
-export const Sports = () => (
-  <section id="sports" className="stop sports">
-    <div>
-      <h2>Also a sportsperson</h2>
-      <p className="lead">Always ready to play, whatever the game.</p>
-    </div>
-    <p className="medal-count"><strong>{sports.count}</strong> medals at school, college and district level</p>
-    <dl className="medals">
-      {sports.medals.map(({ medal, games }) => (
-        <div key={medal} className={medal.toLowerCase()}><dt>{medal}</dt><dd>{games.join(", ")}</dd></div>
-      ))}
-    </dl>
-  </section>
-);
-
 export const Contact = () => {
   const [status, setStatus] = useState("");
   const copy = async () => {
@@ -143,6 +128,9 @@ export const Contact = () => {
       <p className="creator">
         I&rsquo;m also a photographer and content creator.{" "}
         <a href={links.photography} target="_blank" rel="noreferrer">See my photography portfolio</a>
+        <br />
+        And a sportsperson, always ready for a game: 60+ medals across school, college and district, with district-level
+        gold in chess and race, and silver in badminton and cricket.
       </p>
       <footer>© {new Date().getFullYear()} Riya Jaiswal, Ghaziabad (Delhi NCR), India</footer>
     </section>
