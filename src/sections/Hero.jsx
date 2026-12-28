@@ -1,19 +1,35 @@
-import { WasteRouteBack, WasteRouteFront } from "../components/BehindWasteRoute";
-import Lens from "../components/Lens";
+import { useRef } from "react";
 import { links } from "../content";
 
-// Where the lens stops on the WasteRoute screenshot. `wide` spots are cropped out on a phone.
-const spots = [
-  { name: "Hindi summary", at: [390, 126] },
-  { name: "Today’s numbers", at: [438, 228] },
-  { name: "Reserving space", at: [395, 482] },
-  { name: "Busiest points", at: [760, 392], wide: true },
-];
+// The headline, and behind it the markup it is made of. The lens shows the markup:
+// it slides in once when the page opens, then follows the pointer.
+const Hero = () => {
+  const title = useRef(null);
 
-const Hero = () => (
-  <section id="start" className="hero">
-    <div className="hero-copy">
-      <h1>Riya Jaiswal builds the part you see, <span>and the part you don&rsquo;t.</span></h1>
+  const follow = (e) => {
+    if (e.pointerType === "touch") return;
+    const box = title.current.getBoundingClientRect();
+    title.current.style.setProperty("--x", `${((e.clientX - box.left) / box.width) * 100}%`);
+    // Not past the last line, so the lens never covers the text below
+    title.current.style.setProperty("--y", `${Math.min((e.clientY - box.top) / box.height, 0.7) * 100}%`);
+    title.current.classList.add("following");
+  };
+
+  return (
+    <section id="start" className="hero">
+      <div className="headline" ref={title} onPointerMove={follow}>
+        <h1>
+          <span className="line">Riya Jaiswal builds </span>
+          <span className="line">the part you see, </span>
+          <span className="line quiet">and the part you don&rsquo;t.</span>
+        </h1>
+        <div className="source" aria-hidden="true">
+          <span className="line"><i>&lt;h1&gt;</i>Riya Jaiswal builds</span>
+          <span className="line">the part you see, <i>&lt;span&gt;</i></span>
+          <span className="line">and the part you don&rsquo;t.<i>&lt;/span&gt;&lt;/h1&gt;</i></span>
+        </div>
+        <span className="ring" aria-hidden="true" />
+      </div>
       <div className="hero-side">
         <p>
           Full-stack and AI developer. Final-year B.Tech CSE (Data Science) at ABES Engineering College, looking for
@@ -24,11 +40,8 @@ const Hero = () => (
           <a className="btn" href={links.resume} target="_blank" rel="noreferrer">Open my resume</a>
         </div>
       </div>
-    </div>
-    <Lens className="hero-lens" spots={spots} width={968} front={<WasteRouteFront />} back={<WasteRouteBack />}>
-      <p>This is <a href="#wasteroute">WasteRoute</a>, an app I built alone. Move the lens to see the code behind each part.</p>
-    </Lens>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Hero;

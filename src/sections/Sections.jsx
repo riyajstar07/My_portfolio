@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { awards, campus, certificates, jobs, links, skills } from "../content";
+import { awards, campus, certificates, jobs, links, skills, sports } from "../content";
 
 export const Experience = () => (
   <section id="experience" className="stop">
@@ -97,6 +97,21 @@ const profiles = [
   ["Instagram", "@riyajstar_7x", links.instagram],
   ["YouTube", "@riyajstar_7x", links.youtube],
 ];
+
+export const Sports = () => (
+  <section id="sports" className="stop sports">
+    <div>
+      <h2>Also a sportsperson</h2>
+      <p className="lead">Always ready to play, whatever the game.</p>
+    </div>
+    <p className="medal-count"><strong>{sports.count}</strong> medals at school, college and district level</p>
+    <dl className="medals">
+      {sports.medals.map(({ medal, games }) => (
+        <div key={medal} className={medal.toLowerCase()}><dt>{medal}</dt><dd>{games.join(", ")}</dd></div>
+      ))}
+    </dl>
+  </section>
+);
 
 export const Contact = () => {
   const [status, setStatus] = useState("");

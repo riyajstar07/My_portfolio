@@ -1,6 +1,16 @@
 import { useEffect, useRef } from "react";
+import { WasteRouteBack, WasteRouteFront } from "../components/BehindWasteRoute";
 import { FillDemo, LockDemo, OracleDemo, TraceDemo } from "../components/Demos";
+import Lens from "../components/Lens";
 import { projects } from "../projects";
+
+// Where the lens stops on the WasteRoute screenshot. `wide` spots are cropped out on a phone.
+const spots = [
+  { name: "Hindi summary", at: [390, 126] },
+  { name: "Today’s numbers", at: [438, 228] },
+  { name: "Reserving space", at: [395, 482] },
+  { name: "Busiest points", at: [760, 392], wide: true },
+];
 
 const demos = {
   wasteroute: <div className="demos"><LockDemo /><FillDemo /></div>,
@@ -63,6 +73,15 @@ const ProjectPage = ({ project }) => {
               </figure>
             ))}
           </div>
+        </section>
+      )}
+
+      {id === "wasteroute" && (
+        <section>
+          <h2>Behind the dashboard</h2>
+          <Lens spots={spots} width={968} front={<WasteRouteFront />} back={<WasteRouteBack />}>
+            <p>Move the lens to see the code behind each part.</p>
+          </Lens>
         </section>
       )}
 

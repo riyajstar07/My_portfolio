@@ -1,7 +1,7 @@
 # Riya Jaiswal's portfolio
 
-The source of [riyajaiswal.com](https://riyajaiswal.com). The hero shows a real app, WasteRoute,
-with a lens over it. Move the lens and you see the code that runs behind that part of the screen.
+The source of [riyajaiswal.com](https://riyajaiswal.com). A lens over the headline shows the markup behind it,
+and on the WasteRoute page a lens over the dashboard shows the code that runs behind each part.
 
 Built with React 19 and Vite, with plain CSS.
 
@@ -24,5 +24,5 @@ npm run dev
 | `src/components/Demos.jsx` | The interactive demos on the project pages |
 | `src/components/CommandMenu.jsx` | The Ctrl/⌘ K menu |
 | `src/theme.js`, `src/index.css` | Dark and light mode, and all styles |
-| `src/components/Lens.jsx`, `BehindWasteRoute.jsx` | The lens in the hero, and the code it shows |
+| `src/components/Lens.jsx`, `BehindWasteRoute.jsx` | The lens on the WasteRoute page, and the code it shows |
 | `public/resume/Riya_Resume.pdf` | The resume the site links to |
