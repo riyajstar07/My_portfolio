@@ -25,12 +25,12 @@ const sun = "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M1
 const moon = "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z";
 const search = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4";
 
-const Nav = ({ theme, toggleTheme, openMenu }) => {
-  const [current, setCurrent] = useState(0);
+const Nav = ({ theme, toggleTheme, openMenu, onProject }) => {
+  const [section, setSection] = useState(0);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const update = () => setCurrent(findCurrent());
+    const update = () => setSection(findCurrent());
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -41,7 +41,10 @@ const Nav = ({ theme, toggleTheme, openMenu }) => {
       window.removeEventListener("resize", update);
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [onProject]);
+
+  // A project page belongs to the Projects stop.
+  const current = onProject ? stops.findIndex(({ id }) => id === "projects") : section;
 
   return (
     <header className="nav">

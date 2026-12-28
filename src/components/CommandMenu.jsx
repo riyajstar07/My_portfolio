@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { links, projectLinks, stops } from "../content";
+import { links, stops } from "../content";
+import { projects } from "../projects";
 
 const go = (href) => () => { window.location.hash = href; };
 const open = (url) => () => { window.open(url, "_blank", "noopener"); };
@@ -15,12 +16,11 @@ const CommandMenu = ({ theme, toggleTheme, close }) => {
 
   const commands = [
     ...stops.map(({ id, name }) => ({ name: `Go to ${name}`, hint: `#${id}`, run: go(id) })),
-    { name: "Open WasteRoute", hint: "live app", run: open(projectLinks.wasteroute.live) },
-    { name: "WasteRoute code", hint: "GitHub", run: open(projectLinks.wasteroute.code) },
-    { name: "Open AURA", hint: "live app", run: open(projectLinks.aura.live) },
-    { name: "AURA code", hint: "GitHub", run: open(projectLinks.aura.code) },
-    { name: "Open TrustLance", hint: "live app", run: open(projectLinks.trustlance.live) },
-    { name: "TrustLance code", hint: "GitHub", run: open(projectLinks.trustlance.code) },
+    ...projects.flatMap(({ id, name, live, code }) => [
+      { name: `About ${name}`, hint: "project page", run: go(id) },
+      { name: `Open ${name}`, hint: "live app", run: open(live) },
+      { name: `${name} code`, hint: "GitHub", run: open(code) },
+    ]),
     { name: "Open resume", hint: "PDF", run: open(links.resume) },
     { name: `Switch to ${theme === "dark" ? "light" : "dark"} mode`, hint: "theme", run: toggleTheme },
     { name: "Email Riya", hint: links.email, run: () => { window.location.href = `mailto:${links.email}`; } },

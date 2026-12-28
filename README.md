@@ -19,8 +19,9 @@ npm run dev
 | Path | What it holds |
 |---|---|
 | `src/content.js` | Links, jobs, awards, skills and certificates |
-| `src/sections/Projects.jsx` | The project text, links and stacks |
-| `src/components/Demos.jsx` | The interactive demos in the project panels |
+| `src/projects.js` | The text, links and facts for each project |
+| `src/sections/Projects.jsx`, `ProjectPage.jsx` | The project cards, and the page each one opens |
+| `src/components/Demos.jsx` | The interactive demos on the project pages |
 | `src/components/CommandMenu.jsx` | The Ctrl/⌘ K menu |
 | `src/theme.js`, `src/index.css` | Dark and light mode, and all styles |
 | `src/components/RouteMap.jsx` | The map in the hero |

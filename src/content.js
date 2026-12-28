@@ -10,16 +10,6 @@ export const links = {
   resume: "/resume/Riya_Resume.pdf",
 };
 
-export const projectLinks = {
-  wasteroute: { live: "https://waste-route.vercel.app", code: "https://github.com/riyajstar07/WasteRoute" },
-  aura: {
-    live: "https://aura-finance-ai-in.azurewebsites.net",
-    demo: "https://www.youtube.com/watch?v=3q4uTliRNr8",
-    code: "https://github.com/Aryanjstar/AURA---THE-FINANCE-AI",
-  },
-  trustlance: { live: "https://trustlance-nine.vercel.app", code: "https://github.com/riyajstar07/TrustLance" },
-};
-
 export const stops = [
   { id: "start", name: "Start" },
   { id: "projects", name: "Projects" },

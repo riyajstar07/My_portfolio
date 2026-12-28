@@ -77,7 +77,7 @@ const RouteMap = () => {
         })}
       </svg>
       <figcaption>
-        {picked ? <><strong>{picked.name}</strong> {picked.detail}</> : "Projects sit where the lines they use cross. Pick one to jump to it."}
+        {picked ? <><strong>{picked.name}</strong> {picked.detail}</> : "Projects sit where the lines they use cross. Tap a project to read about it."}
       </figcaption>
     </figure>
   );

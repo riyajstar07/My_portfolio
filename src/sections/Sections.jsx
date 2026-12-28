@@ -86,32 +86,56 @@ export const Resume = () => (
   </section>
 );
 
+const profiles = [
+  ["LinkedIn", "riyajstar07", links.linkedin],
+  ["GitHub", "riyajstar07", links.github],
+  ["Instagram", "@riyajstar_7x", links.instagram],
+  ["YouTube", "@riyajstar_7x", links.youtube],
+];
+
+const photos = [
+  ["/images/photo-sunset.webp", 540, 960, "Sunset over the hills"],
+  ["/images/photo-concert.webp", 540, 937, "Riya shooting at a concert"],
+  ["/images/photo-fireworks.webp", 540, 854, "Fireworks over a concert stage"],
+];
+
 export const Contact = () => {
   const [status, setStatus] = useState("");
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(links.email);
-      setStatus("Email address copied.");
+      setStatus("Copied");
     } catch {
-      setStatus("Couldn't copy. Select the address above instead.");
+      setStatus("Select it to copy");
     }
   };
 
   return (
     <section id="contact" className="contact">
-      <h2>Hiring, or building something? Write to me.</h2>
-      <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
-      <div className="actions">
-        <button type="button" className="btn solid" onClick={copy}>Copy email</button>
-        <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a className="btn" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
-        <a className="btn" href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
-        <a className="btn" href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>
-      </div>
-      <p className="status" role="status">{status}</p>
-      <div className="creator">
-        <p className="lead">I&rsquo;m also a photographer and content creator.</p>
-        <a className="btn" href={links.photography} target="_blank" rel="noreferrer">See my photography portfolio</a>
+      <div className="contact-inner">
+        <div className="write">
+          <h2>Hiring, or building something? Write to me.</h2>
+          <div className="email">
+            <a href={`mailto:${links.email}`}>{links.email}</a>
+            <button type="button" className="btn solid" onClick={copy}>
+              <span role="status">{status || "Copy email"}</span>
+            </button>
+          </div>
+          <ul className="profiles">
+            {profiles.map(([name, handle, url]) => (
+              <li key={name}>
+                <a href={url} target="_blank" rel="noreferrer"><strong>{name}</strong><span>{handle}</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <a className="creator" href={links.photography} target="_blank" rel="noreferrer">
+          <div className="photos">
+            {photos.map(([src, w, h, alt]) => <img key={src} src={src} width={w} height={h} alt={alt} loading="lazy" />)}
+          </div>
+          <p className="lead">I&rsquo;m also a photographer and content creator.</p>
+          <span className="more">See my photography portfolio</span>
+        </a>
       </div>
       <footer>© {new Date().getFullYear()} Riya Jaiswal, Ghaziabad (Delhi NCR), India</footer>
     </section>
