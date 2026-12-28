@@ -7,12 +7,10 @@ export const links = {
   instagram: "https://www.instagram.com/riyajstar_7x",
   youtube: "https://www.youtube.com/@riyajstar_7x",
   photography: "https://photography-resume.vercel.app",
-  photographyCode: "https://github.com/riyajstar07/photography-resume",
   resume: "/resume/Riya_Resume.pdf",
 };
 
 export const stops = [
-  { id: "start", name: "Start" },
   { id: "projects", name: "Projects" },
   { id: "experience", name: "Experience" },
   { id: "awards", name: "Awards" },
@@ -63,16 +61,16 @@ export const campus = [
     note: "Ran the club's content and online presence.",
   },
   {
-    org: "TakeUForward",
-    role: "Campus ambassador",
-    dates: "Jul 2025 – Nov 2025",
-    note: "Ran coding workshops and doubt-solving sessions for juniors.",
-  },
-  {
     org: "DS/AI Club",
     role: "Treasurer",
     dates: "Oct 2025 – Jul 2026",
     note: "Managed the budget for workshops and coding sessions.",
+  },
+  {
+    org: "Sports",
+    role: "60+ medals",
+    dates: "school, college and district",
+    note: "Always ready for a game. District-level gold in chess and race, and silver in badminton and cricket.",
   },
 ];
 
@@ -84,10 +82,18 @@ export const awards = [
 ];
 
 export const skills = [
-  { line: "Frontend", tone: "pink", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
-  { line: "Backend", tone: "blue", items: ["Java", "Spring Boot", "Spring Security (JWT)", "Spring Data JPA", "Node.js", "Express", "FastAPI", "MySQL", "MongoDB", "SQLite"] },
-  { line: "AI", tone: "yellow", items: ["Claude API", "Azure OpenAI", "LangChain", "LangSmith", "RAG", "MCP", "Groq"] },
-  { line: "Everywhere", tone: "ink", items: ["Python", "C++", "C", "SQL", "Git", "GitHub", "Docker", "Maven", "Postman", "Vercel", "Render", "Azure App Service"] },
+  { side: "front", title: "The part you see", groups: [["", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"]]] },
+  {
+    side: "behind",
+    title: "The part you don’t",
+    groups: [
+      ["Server", ["Java", "Spring Boot", "Spring Security (JWT)", "Spring Data JPA", "Node.js", "Express", "FastAPI"]],
+      ["Data", ["MySQL", "MongoDB", "SQLite", "SQL"]],
+      ["AI", ["Claude API", "Azure OpenAI", "LangChain", "LangSmith", "RAG", "MCP", "Groq"]],
+      ["Languages", ["Python", "C++", "C"]],
+      ["Tools", ["Git", "GitHub", "Docker", "Maven", "Postman", "Vercel", "Render", "Azure App Service"]],
+    ],
+  },
 ];
 
 export const certificates = [

@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F2F5FC" />
+    <meta name="theme-color" content="#f8edef" />
+    <script>
+      // Set the theme before the first paint: the saved choice, else the device setting.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) { /* storage is blocked */ }
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#15203a" : "#f8edef";
+      })();
+    </script>
     <meta name="description" content="Riya Jaiswal is a final-year CSE student who builds full-stack web apps and LLM features. See WasteRoute, AURA and TrustLance, and download her resume." />
     <meta property="og:title" content="Riya Jaiswal, full-stack and AI developer" />
     <meta property="og:description" content="Projects, experience and resume." />
