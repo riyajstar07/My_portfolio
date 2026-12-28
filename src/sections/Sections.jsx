@@ -30,7 +30,7 @@ export const Experience = () => (
 );
 
 export const Awards = () => (
-  <section id="awards" className="stop">
+  <section id="awards" className="band">
     <h2>Awards</h2>
     <ul className="awards">
       {awards.map(({ result, of, name, note }) => (
@@ -50,10 +50,15 @@ export const Skills = () => (
   <section id="skills" className="stop">
     <h2>Skills</h2>
     <div className="skills">
-      {skills.map(({ line, tone, items }) => (
-        <div key={line} className={`skill-line ${tone}`}>
-          <h3>{line}</h3>
-          <ul>{items.map((s) => <li key={s}>{s}</li>)}</ul>
+      {skills.map(({ side, title, groups }) => (
+        <div key={side} className={side}>
+          <h3>{title}</h3>
+          {groups.map(([name, items]) => (
+            <div key={name} className="group">
+              {name && <h4>{name}</h4>}
+              <p>{items.join(", ")}</p>
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -93,12 +98,6 @@ const profiles = [
   ["YouTube", "@riyajstar_7x", links.youtube],
 ];
 
-const photos = [
-  ["/images/photo-sunset.webp", 540, 960, "Sunset over the hills"],
-  ["/images/photo-concert.webp", 540, 937, "Riya shooting at a concert"],
-  ["/images/photo-fireworks.webp", 540, 854, "Fireworks over a concert stage"],
-];
-
 export const Contact = () => {
   const [status, setStatus] = useState("");
   const copy = async () => {
@@ -112,31 +111,24 @@ export const Contact = () => {
 
   return (
     <section id="contact" className="contact">
-      <div className="contact-inner">
-        <div className="write">
-          <h2>Hiring, or building something? Write to me.</h2>
-          <div className="email">
-            <a href={`mailto:${links.email}`}>{links.email}</a>
-            <button type="button" className="btn solid" onClick={copy}>
-              <span role="status">{status || "Copy email"}</span>
-            </button>
-          </div>
-          <ul className="profiles">
-            {profiles.map(([name, handle, url]) => (
-              <li key={name}>
-                <a href={url} target="_blank" rel="noreferrer"><strong>{name}</strong><span>{handle}</span></a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <a className="creator" href={links.photography} target="_blank" rel="noreferrer">
-          <div className="photos">
-            {photos.map(([src, w, h, alt]) => <img key={src} src={src} width={w} height={h} alt={alt} loading="lazy" />)}
-          </div>
-          <p className="lead">I&rsquo;m also a photographer and content creator.</p>
-          <span className="more">See my photography portfolio</span>
-        </a>
+      <h2>Hiring, or building something? Write to me.</h2>
+      <div className="email">
+        <a href={`mailto:${links.email}`}>{links.email}</a>
+        <button type="button" className="btn solid" onClick={copy}>
+          <span role="status">{status || "Copy email"}</span>
+        </button>
       </div>
+      <ul className="profiles">
+        {profiles.map(([name, handle, url]) => (
+          <li key={name}>
+            <a href={url} target="_blank" rel="noreferrer"><strong>{name}</strong><span>{handle}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p className="creator">
+        I&rsquo;m also a photographer and content creator.{" "}
+        <a href={links.photography} target="_blank" rel="noreferrer">See my photography portfolio</a>
+      </p>
       <footer>© {new Date().getFullYear()} Riya Jaiswal, Ghaziabad (Delhi NCR), India</footer>
     </section>
   );

@@ -1,10 +1,28 @@
 // The three projects: the short text on the cards and the full story on each project's own page.
-// "lines" are the map lines the project sits on.
 export const projects = [
   {
     id: "wasteroute",
     name: "WasteRoute",
-    lines: ["frontend", "backend"],
+    shots: [
+      { src: "/images/wasteroute-driver.webp", w: 508, h: 1100, alt: "WasteRoute driver screen: nearby points on a map with Reserve buttons" },
+      { src: "/images/wasteroute-citizen.webp", w: 508, h: 1100, alt: "WasteRoute citizen screen in Hindi: take a photo and pick the type of waste" },
+    ],
+    peek: `DumpPoint p = points.lockById(pointId)…
+
+double free = p.getCapacityTons()
+  - p.getCurrentLoadTons()
+  - pointService.reserved(p);
+
+if (free < van.getCapacityTons()) {
+  throw new ApiException(
+    CONFLICT, "NO_SPACE", …);
+}
+
+Reservation r = new Reservation();
+r.setPoint(p);
+r.setVehicle(van);
+r.setExpiresAt(now()
+  .plusMinutes(props.holdMinutes()));`,
     lead: "Waste vans check how full a dumping point is before they drive to it.",
     card: "Drivers see live fill levels on a map, hold space for 30 minutes and check in with a QR code. Citizens report dumped waste with a photo. I built all of it alone, in Hindi and English.",
     stack: ["Spring Boot", "Java 21", "MySQL", "React", "Claude API"],
@@ -53,7 +71,17 @@ export const projects = [
   {
     id: "aura",
     name: "AURA",
-    lines: ["backend", "ai"],
+    shots: [{ src: "/images/aura-home.webp", w: 1100, h: 688, alt: "AURA home page: AI-Powered Financial Intelligence for India" }],
+    peek: `const [intent, ragContext, marketData] =
+  await Promise.all([
+    this.analyzeIntent(message),
+    ragService.getContextForQuery(message),
+    marketDataService.getMarketOverview(),
+  ]);
+
+sharedContext.intent = intent;
+sharedContext.ragContext = ragContext;
+sharedContext.marketData = marketData;`,
     lead: "A personal-finance assistant where five AI agents work on the same question.",
     card: "Ask about your money and an orchestrator picks the right agents, lets them read each other's work and writes one answer. Built in a team of four, and a Google Cloud Agentic AI Day 2025 finalist.",
     stack: ["Node.js", "Azure OpenAI", "LangChain", "MongoDB", "MCP"],
@@ -90,7 +118,19 @@ export const projects = [
   {
     id: "trustlance",
     name: "TrustLance",
-    lines: ["frontend", "ai"],
+    shots: [{ src: "/images/trustlance-market.webp", w: 1100, h: 688, alt: "TrustLance marketplace listing escrow agreements and their locked value" }],
+    peek: `oracle.on("ValidationRequested",
+  async (requestId, jobId, …) => {
+    const result =
+      await analyzeCodeWithGroq(proofHash);
+
+    const tx = await oracle.resolveValidation(
+      requestId,
+      result.isValid,
+      result.rating,
+    );
+    await tx.wait();
+  });`,
     lead: "A freelance marketplace that holds each milestone’s payment in escrow.",
     card: "The client's money is locked in a contract and released milestone by milestone. An AI validator reviews the work and a DAO votes on disputes. Built in a team of three, top 10 at SGU Hackathon 2.0.",
     stack: ["Next.js", "TypeScript", "Wagmi", "Ethers.js", "Groq"],

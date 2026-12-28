@@ -15,6 +15,7 @@ const CommandMenu = ({ theme, toggleTheme, close }) => {
   }, []);
 
   const commands = [
+    { name: "Go to the top", hint: "#start", run: go("start") },
     ...stops.map(({ id, name }) => ({ name: `Go to ${name}`, hint: `#${id}`, run: go(id) })),
     ...projects.flatMap(({ id, name, live, code }) => [
       { name: `About ${name}`, hint: "project page", run: go(id) },

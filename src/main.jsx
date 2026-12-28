@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import "@fontsource-variable/overpass/wght.css";
-import "@fontsource-variable/overpass-mono/wght.css";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource/commit-mono/400.css";
+import "@fontsource/commit-mono/700.css";
 import "./index.css";
 import App from "./App.jsx";
 

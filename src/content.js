@@ -11,7 +11,6 @@ export const links = {
 };
 
 export const stops = [
-  { id: "start", name: "Start" },
   { id: "projects", name: "Projects" },
   { id: "experience", name: "Experience" },
   { id: "awards", name: "Awards" },
@@ -77,10 +76,18 @@ export const awards = [
 ];
 
 export const skills = [
-  { line: "Frontend", tone: "pink", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
-  { line: "Backend", tone: "blue", items: ["Java", "Spring Boot", "Spring Security (JWT)", "Spring Data JPA", "Node.js", "Express", "FastAPI", "MySQL", "MongoDB", "SQLite"] },
-  { line: "AI", tone: "yellow", items: ["Claude API", "Azure OpenAI", "LangChain", "LangSmith", "RAG", "MCP", "Groq"] },
-  { line: "Everywhere", tone: "ink", items: ["Python", "C++", "C", "SQL", "Git", "GitHub", "Docker", "Maven", "Postman", "Vercel", "Render", "Azure App Service"] },
+  { side: "front", title: "The part you see", groups: [["", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"]]] },
+  {
+    side: "behind",
+    title: "The part you don’t",
+    groups: [
+      ["Server", ["Java", "Spring Boot", "Spring Security (JWT)", "Spring Data JPA", "Node.js", "Express", "FastAPI"]],
+      ["Data", ["MySQL", "MongoDB", "SQLite", "SQL"]],
+      ["AI", ["Claude API", "Azure OpenAI", "LangChain", "LangSmith", "RAG", "MCP", "Groq"]],
+      ["Languages", ["Python", "C++", "C"]],
+      ["Tools", ["Git", "GitHub", "Docker", "Maven", "Postman", "Vercel", "Render", "Azure App Service"]],
+    ],
+  },
 ];
 
 export const certificates = [

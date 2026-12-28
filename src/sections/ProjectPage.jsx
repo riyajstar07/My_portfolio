@@ -10,7 +10,7 @@ const demos = {
 
 const ProjectPage = ({ project }) => {
   const title = useRef(null);
-  const { id, name, lines, lead, live, demo, code, note, facts, cover, problem, features, screens, decisions, rules, built } = project;
+  const { id, name, lead, live, demo, code, note, facts, cover, problem, features, screens, decisions, rules, built } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   useEffect(() => {
@@ -19,7 +19,7 @@ const ProjectPage = ({ project }) => {
   }, [id]);
 
   return (
-    <article className={`page ${lines.join(" ")}`}>
+    <article className={`page ${id}`}>
       <a className="back" href="#projects">All projects</a>
 
       <header className="page-head">

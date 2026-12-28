@@ -5,7 +5,7 @@ import { stops } from "../content";
 const findCurrent = () => {
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
   if (atEnd) return stops.length - 1;
-  let current = 0;
+  let current = -1;
   stops.forEach(({ id }, i) => {
     const el = document.getElementById(id);
     if (el && el.getBoundingClientRect().top <= window.innerHeight / 3) current = i;
@@ -26,7 +26,7 @@ const moon = "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z";
 const search = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4";
 
 const Nav = ({ theme, toggleTheme, openMenu, onProject }) => {
-  const [section, setSection] = useState(0);
+  const [section, setSection] = useState(-1);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -71,19 +71,17 @@ const Nav = ({ theme, toggleTheme, openMenu, onProject }) => {
         aria-controls="stops"
         onClick={() => setOpen(!open)}
       >
-        <span className="dot" aria-hidden="true" />
-        {open ? "Close" : stops[current].name}
+        {open ? "Close" : "Menu"}
       </button>
       <nav id="stops" className={open ? "open" : ""} aria-label="Sections">
         <ol>
           {stops.map(({ id, name }, i) => (
-            <li key={id} className={i <= current ? "passed" : ""}>
+            <li key={id}>
               <a
                 href={`#${id}`}
                 aria-current={i === current ? "location" : undefined}
                 onClick={() => setOpen(false)}
               >
-                <span className="dot" aria-hidden="true" />
                 {name}
               </a>
             </li>

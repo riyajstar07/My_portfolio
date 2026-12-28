@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const colors = { dark: "#0a0f1f", light: "#f5f7fc" };
+const colors = { dark: "#3a0a18", light: "#ff5a5f" };
 
 export const useTheme = () => {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
