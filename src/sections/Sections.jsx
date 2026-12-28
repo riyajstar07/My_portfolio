@@ -106,8 +106,13 @@ export const Contact = () => {
         <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         <a className="btn" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
         <a className="btn" href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a className="btn" href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>
       </div>
       <p className="status" role="status">{status}</p>
+      <div className="creator">
+        <p className="lead">I&rsquo;m also a photographer and content creator.</p>
+        <a className="btn" href={links.photography} target="_blank" rel="noreferrer">See my photography portfolio</a>
+      </div>
       <footer>© {new Date().getFullYear()} Riya Jaiswal, Ghaziabad (Delhi NCR), India</footer>
     </section>
   );

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { links } from "../content";
 
 const Links = ({ items }) => (
   <div className="actions">
@@ -153,12 +152,6 @@ const Projects = () => (
         <li><strong>Dispute</strong> If they disagree, the DAO votes.</li>
       </ol>
     </article>
-
-    <p className="also">
-      I&rsquo;m also a photographer and content creator. I made{" "}
-      <a href={links.photography} target="_blank" rel="noreferrer">my photography site</a> in plain HTML, CSS and
-      JavaScript (<a href={links.photographyCode} target="_blank" rel="noreferrer">code</a>).
-    </p>
   </section>
 );
 

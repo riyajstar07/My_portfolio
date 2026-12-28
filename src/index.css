@@ -157,7 +157,6 @@ h4 { font-size: 1.1875rem; font-weight: 800; }
 .escrow li::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 6px solid var(--ink); background: #fff; z-index: 1; }
 .escrow li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 12px; width: 8px; height: 100%; background: var(--pink); }
 .escrow strong { display: block; font-size: 1.375rem; font-weight: 900; line-height: 1.2; }
-.also { margin-top: 2rem; max-width: 46rem; }
 
 /* Experience */
 .job { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem 3rem; padding: 2rem 0; border-top: 3px solid var(--ink); }
@@ -166,7 +165,7 @@ h4 { font-size: 1.1875rem; font-weight: 800; }
 .job ul { display: grid; gap: 0.6rem; padding-left: 1.1rem; list-style: disc; max-width: 44rem; }
 .dates { color: var(--soft); }
 .sub { margin: 2.5rem 0 1.25rem; }
-.campus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.campus { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; }
 .campus article { display: grid; gap: 0.4rem; align-content: start; padding-top: 1rem; border-top: 3px solid var(--pink); }
 
 /* Awards */
@@ -200,6 +199,7 @@ h4 { font-size: 1.1875rem; font-weight: 800; }
 .contact .btn.solid { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .contact .btn.solid:hover { background: #ffd35f; border-color: #ffd35f; }
 .status { min-height: 1.6em; }
+.creator { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.75rem; border-top: 1px solid #3a4475; }
 .contact footer { padding-top: 2rem; color: #aeb7dc; font-size: 0.9375rem; }
 
 @media (min-width: 1100px) {
