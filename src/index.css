@@ -1,4 +1,4 @@
-/* Two sides of the same page: rose is the part you see, wine is the part you don't. */
+/* Two sides of the same page: rose is the part you see, dark is the part you don't. */
 @property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 @property --y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
@@ -26,11 +26,12 @@
   --bad: #d4380d;
   --ok-text: #1a7549;
   --bad-text: #ad2c08;
-  /* The back side looks the same in both themes */
+  /* The back side is dark in both themes */
   --wine: #22060f;
   --wine-line: #5a2434;
   --wine-text: #ffdfe2;
   --mint: #7ff0c0;
+  --big: #ff7378;
   --mono: "Commit Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --nav: 68px;
@@ -38,27 +39,31 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #16040a;
-  --surface: #210812;
-  --sunk: #2b0d18;
-  --rule: #47202d;
-  --text: #ffeef0;
-  --soft: #d3a9b3;
-  --field: #3a0a18;
-  --field-text: #ffdfe2;
-  --field-title: #ff7378;
-  --front: #ff5a5f;
-  --front-text: #260812;
-  --mark: #ff6469;
-  --link: #ff9296;
-  --solid: #ff6469;
-  --on-solid: #22060f;
+  --bg: #0d121e;
+  --surface: #141b2b;
+  --sunk: #1b2437;
+  --rule: #2c374f;
+  --text: #eef1f7;
+  --soft: #a8b3ca;
+  --field: #15203a;
+  --field-text: #d6ddec;
+  --field-title: #f8e9e6;
+  --front: #f3dcdc;
+  --front-text: #15203a;
+  --mark: #7ff0c0;
+  --link: #8debc5;
+  --solid: #f8e9e6;
+  --on-solid: #111a2f;
   --yellow: #ffc83a;
   --yellow-text: #ffc83a;
   --ok: #43c088;
-  --bad: #ff7a45;
+  --bad: #ff8a5c;
   --ok-text: #5fd6a0;
-  --bad-text: #ff9a70;
+  --bad-text: #ffa683;
+  --wine: #111a2f;
+  --wine-line: #31405f;
+  --wine-text: #dbe3f2;
+  --big: #f8e9e6;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
@@ -294,7 +299,7 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 .awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) 3rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .awards li { display: grid; gap: 0.6rem; }
 .result { font: 400 0.95rem var(--mono); }
-.result strong { margin-right: 0.4rem; font: 750 clamp(2.75rem, 6.4vw, 5.5rem)/1 "Mona Sans Variable", sans-serif; font-stretch: 118%; letter-spacing: -0.055em; color: #ff7378; }
+.result strong { margin-right: 0.4rem; font: 750 clamp(2.75rem, 6.4vw, 5.5rem)/1 "Mona Sans Variable", sans-serif; font-stretch: 118%; letter-spacing: -0.055em; color: var(--big); }
 
 /* Skills */
 .skills { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); border-radius: 18px; overflow: hidden; }
@@ -312,9 +317,11 @@ kbd { font: 400 0.8125rem/1 var(--mono); }
 /* Resume */
 .ticket { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; justify-content: space-between; padding: 1.75rem 0; border-block: 1px solid var(--rule); }
 
-/* Contact is dark in both themes */
-.contact {
+/* Contact is dark in the light theme too */
+:root[data-theme="light"] .contact {
   --field: #3a0a18; --field-text: #ffdfe2; --field-title: #ff7378; --solid: #ff6469; --on-solid: #22060f;
+}
+.contact {
   background: var(--field); color: var(--field-text); padding: clamp(3.5rem, 8vw, 7rem) max(var(--gutter), calc((100vw - 1400px) / 2)) 0; display: grid; gap: 2rem;
 }
 .contact h2 { max-width: 16ch; font-size: clamp(2.5rem, 6.4vw, 5.75rem); line-height: 1; color: var(--field-title); }

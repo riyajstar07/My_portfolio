@@ -12,7 +12,7 @@
         try { saved = localStorage.getItem("theme"); } catch (e) { /* storage is blocked */ }
         var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
-        document.querySelector('meta[name="theme-color"]').content = dark ? "#3a0a18" : "#f8edef";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#15203a" : "#f8edef";
       })();
     </script>
     <meta name="description" content="Riya Jaiswal is a final-year CSE student who builds full-stack web apps and LLM features. See WasteRoute, AURA and TrustLance, and download her resume." />
