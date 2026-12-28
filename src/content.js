@@ -7,8 +7,17 @@ export const links = {
   instagram: "https://www.instagram.com/riyajstar_7x",
   youtube: "https://www.youtube.com/@riyajstar_7x",
   photography: "https://photography-resume.vercel.app",
-  photographyCode: "https://github.com/riyajstar07/photography-resume",
   resume: "/resume/Riya_Resume.pdf",
+};
+
+export const projectLinks = {
+  wasteroute: { live: "https://waste-route.vercel.app", code: "https://github.com/riyajstar07/WasteRoute" },
+  aura: {
+    live: "https://aura-finance-ai-in.azurewebsites.net",
+    demo: "https://www.youtube.com/watch?v=3q4uTliRNr8",
+    code: "https://github.com/Aryanjstar/AURA---THE-FINANCE-AI",
+  },
+  trustlance: { live: "https://trustlance-nine.vercel.app", code: "https://github.com/riyajstar07/TrustLance" },
 };
 
 export const stops = [
@@ -61,12 +70,6 @@ export const campus = [
     role: "Social media head",
     dates: "Aug 2025 – Jul 2026",
     note: "Ran the club's content and online presence.",
-  },
-  {
-    org: "TakeUForward",
-    role: "Campus ambassador",
-    dates: "Jul 2025 – Nov 2025",
-    note: "Ran coding workshops and doubt-solving sessions for juniors.",
   },
   {
     org: "DS/AI Club",
